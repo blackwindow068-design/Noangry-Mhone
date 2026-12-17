@@ -1,0 +1,959 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Princess မှုံ 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --pink:#f4b4cc;
+  --deep:#d45c8c;
+  --dark:#a94370;
+  --gold:#d4ad78;
+  --light:#fff3f7;
+  --text:#966477;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  font-family:'Padauk','Poppins',sans-serif;
+  background:linear-gradient(145deg,#fff8fa,#ffeaf2,#fff5f8);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+button {
+  font-family:inherit;
+  cursor:pointer;
+  border:none;
+}
+
+#effects {
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:50;
+}
+
+.page {
+  display:none;
+  min-height:100vh;
+  padding:35px 18px;
+  text-align:center;
+  position:relative;
+  z-index:1;
+  align-items:center;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.page.active {
+  display:flex;
+  animation:fadeIn .7s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity:0;transform:translateY(12px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.eyebrow {
+  font-family:'Poppins',sans-serif;
+  font-size:10px;
+  letter-spacing:4px;
+  color:var(--gold);
+  margin-bottom:18px;
+}
+
+h1 {
+  font-size:clamp(27px,7vw,43px);
+  color:var(--dark);
+  line-height:1.5;
+  margin-bottom:13px;
+}
+
+.desc {
+  font-size:14px;
+  line-height:2.1;
+  color:var(--text);
+}
+
+.btn {
+  background:linear-gradient(135deg,#f4b4cc,#d65d91);
+  color:white;
+  padding:14px 29px;
+  border-radius:40px;
+  font-size:15px;
+  margin-top:22px;
+  box-shadow:0 9px 25px #d65d9140;
+  transition:.3s;
+}
+
+.btn:active {
+  transform:scale(.94);
+}
+
+.btn.white {
+  background:white;
+  color:var(--dark);
+  border:1px solid #f1c9d9;
+  box-shadow:none;
+}
+
+.footer {
+  margin-top:30px;
+  color:#c398aa;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+/* INTRO */
+
+.intro-card {
+  width:100%;
+  max-width:470px;
+  padding:38px 22px;
+  border-radius:28px;
+  background:linear-gradient(145deg,#fff,#fff0f6);
+  border:1px solid white;
+  box-shadow:0 15px 50px #d68aa82b;
+}
+
+.crown {
+  font-size:53px;
+  margin-bottom:15px;
+}
+
+.decor {
+  font-size:28px;
+  margin:18px;
+}
+
+/* GIFT BOX */
+
+.gift-scene {
+  width:290px;
+  height:310px;
+  position:relative;
+  margin:30px auto 10px;
+  perspective:1000px;
+  cursor:pointer;
+}
+
+.gift-base {
+  position:absolute;
+  width:220px;
+  height:155px;
+  left:35px;
+  bottom:35px;
+  background:linear-gradient(130deg,#ffd7e5,#e879a4 70%,#c94f82);
+  border:2px solid #e6afc4;
+  border-radius:5px 5px 12px 12px;
+  box-shadow:0 22px 35px #a94d7333;
+}
+
+.gift-base:before {
+  content:"";
+  position:absolute;
+  width:40px;
+  height:100%;
+  left:88px;
+  background:linear-gradient(90deg,#fce8d2,#fff2e1,#d8b487);
+}
+
+.gift-base:after {
+  content:"";
+  position:absolute;
+  height:18px;
+  width:100%;
+  top:0;
+  background:#f8d0df;
+}
+
+.gift-lid {
+  position:absolute;
+  width:244px;
+  height:45px;
+  left:23px;
+  bottom:188px;
+  z-index:4;
+  border-radius:8px;
+  background:linear-gradient(135deg,#f8d5e2,#e986aa,#d85d91);
+  border:2px solid #e6b4c6;
+  transform-origin:left bottom;
+  transition:1.3s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 8px 15px #b64e792e;
+}
+
+.gift-lid:before {
+  content:"";
+  position:absolute;
+  left:100px;
+  width:40px;
+  height:100%;
+  background:linear-gradient(90deg,#fce8d2,#fff2e1,#d8b487);
+}
+
+.ribbon {
+  position:absolute;
+  bottom:230px;
+  left:115px;
+  z-index:6;
+  font-size:55px;
+  transition:1s;
+  filter:drop-shadow(0 3px 4px #c77a9c44);
+}
+
+.gift-seal {
+  position:absolute;
+  bottom:90px;
+  left:130px;
+  z-index:5;
+  font-size:28px;
+  color:white;
+}
+
+.gift-scene.open .gift-lid {
+  transform:rotate(-120deg) translate(-20px,-35px);
+}
+
+.gift-scene.open .ribbon {
+  transform:translate(80px,-100px) rotate(50deg);
+  opacity:0;
+}
+
+.gift-scene.open {
+  animation:shake .6s;
+}
+
+@keyframes shake {
+  25% {transform:rotate(-3deg)}
+  50% {transform:rotate(3deg)}
+  75% {transform:rotate(-2deg)}
+}
+
+/* PRODUCT CARDS */
+
+.items {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+  max-width:490px;
+  width:100%;
+  margin:28px auto;
+}
+
+.item {
+  background:white;
+  border-radius:19px;
+  overflow:hidden;
+  border:1px solid #f4d5e2;
+  box-shadow:0 8px 25px #c65d8315;
+  animation:rise .7s both;
+  transition:.3s;
+}
+
+.item:active {
+  transform:scale(.97);
+}
+
+.item img {
+  width:100%;
+  height:145px;
+  object-fit:cover;
+  display:block;
+  background:#fff0f5;
+}
+
+.item-info {
+  padding:13px 8px 17px;
+}
+
+.item h3 {
+  font-size:14px;
+  color:var(--dark);
+}
+
+.item p {
+  font-size:12px;
+  color:#b28a9c;
+  margin-top:5px;
+}
+
+.price-tag {
+  display:inline-block;
+  margin-top:8px;
+  padding:4px 12px;
+  background:#fff0f5;
+  color:#d45c8c;
+  font-size:11px;
+  border-radius:20px;
+}
+
+@keyframes rise {
+  from {opacity:0;transform:translateY(25px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+/* PHOTO */
+
+.photo-frame {
+  width:245px;
+  background:white;
+  padding:12px 12px 25px;
+  margin:28px auto 20px;
+  box-shadow:0 15px 40px #bb678326;
+  transform:rotate(-2deg);
+  border:1px solid #f7e4eb;
+}
+
+.photo-frame img {
+  width:100%;
+  height:270px;
+  object-fit:cover;
+  display:block;
+  background:#fff0f5;
+}
+
+.photo-frame p {
+  margin-top:14px;
+  color:var(--dark);
+}
+
+.upload {
+  display:inline-block;
+  padding:12px 20px;
+  background:white;
+  border:1px dashed var(--pink);
+  border-radius:30px;
+  color:var(--dark);
+  cursor:pointer;
+}
+
+input[type=file] {
+  display:none;
+}
+
+/* LETTER */
+
+.envelope {
+  font-size:105px;
+  margin:28px;
+  cursor:pointer;
+  filter:drop-shadow(0 8px 10px #bb678333);
+  transition:.4s;
+}
+
+.envelope:active {
+  transform:scale(.9);
+}
+
+.letter {
+  display:none;
+  max-width:490px;
+  width:100%;
+  padding:30px 23px;
+  border-radius:10px;
+  background:linear-gradient(145deg,#fffefa,#fff5f7);
+  border:1px solid #efd9c3;
+  box-shadow:0 12px 35px #b85e8120;
+  text-align:left;
+  animation:rise .7s;
+}
+
+.letter h2 {
+  text-align:center;
+  color:var(--dark);
+  margin-bottom:18px;
+}
+
+.letter p {
+  font-size:14px;
+  line-height:2.2;
+  white-space:pre-line;
+}
+
+.letter .sign {
+  text-align:right;
+  color:var(--dark);
+  margin-top:15px;
+}
+
+/* FINAL */
+
+.final-heart {
+  font-size:85px;
+  margin:20px;
+  animation:beat 1.2s infinite;
+}
+
+@keyframes beat {
+  50% {transform:scale(1.15)}
+}
+
+/* FLOATING */
+
+.heart {
+  position:absolute;
+  bottom:-40px;
+  animation:floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform:translateY(-110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+@media(max-width:380px) {
+  .page {padding:25px 13px}
+  .gift-scene {transform:scale(.9);margin:15px auto}
+  .item img {height:125px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="effects"></div>
+
+<!-- PAGE 1 : WELCOME -->
+
+<section class="page active" id="page1">
+
+  <div class="intro-card">
+
+    <div class="crown">👑</div>
+
+    <div class="eyebrow">A SPECIAL GIFT FOR YOU</div>
+
+    <h1>My Princess မှုံ 💗</h1>
+
+    <div class="decor">🌸 🎀 🌸</div>
+
+    <p class="desc">
+      ကိုယ့်ရဲ့ အချစ်ဆုံး မှုံ လေးအတွက်<br>
+      စိတ်ဆိုး‌ပြေဖို့ Postcard လေးတစ်ခုပါ။<br><br>
+      ဒီနေ့ မှုံ ကို ပျော်စေချင်လို့<br>
+      🥺
+    </p>
+
+    <button class="btn" onclick="go(2)">
+      ဖွင့်ရန် 🎁
+    </button>
+
+    <div class="footer">MADE WITH LOVE · ONLY FOR မှုံ</div>
+
+  </div>
+
+</section>
+
+
+<!-- PAGE 2 : GIFT BOX -->
+
+<section class="page" id="page2">
+
+  <div class="eyebrow">YOUR LUXURY PRESENT</div>
+
+  <h1>မှုံအတွက် Gift Box 🎀</h1>
+
+  <p class="desc">
+    လက်ဆောင်Boxလေးကို နှိပ်ပြီး<br>
+    ဖွင့်ကြည့်လိုက်ပါနော်။ 💝
+  </p>
+
+  <div class="gift-scene" id="gift" onclick="openGift()">
+
+    <div class="gift-base"></div>
+    <div class="gift-seal">♡</div>
+    <div class="gift-lid"></div>
+    <div class="ribbon">🎀</div>
+
+  </div>
+
+  <p id="giftMessage" class="desc">
+    ✨ TAP TO UNWRAP YOUR LOVE ✨
+  </p>
+
+  <button id="continueGift" class="btn"
+    style="display:none" onclick="go(3)">
+    ကြည့်ရန် 💗
+  </button>
+
+</section>
+
+
+<!-- PAGE 3 : REAL PRODUCT PHOTOS -->
+
+<section class="page" id="page3">
+
+  <div class="eyebrow">HANDPICKED WITH LOVE</div>
+
+  <h1>မှုံအတွက် လက်ဆောင်များ 💝</h1>
+
+  <p class="desc">
+    မှုံလေး ကြိုက်မယ့် အရာလေးတွေကို<br>
+    အချစ်တွေနဲ့ ရွေးထားပေးတာပါ။
+  </p>
+
+  <div class="items">
+
+    <!-- CHOCOLATE -->
+
+    <div class="item" style="animation-delay:.1s">
+
+      <img
+        src="https://images.unsplash.com/photo-1548907040-4d42e3f4b2e1?auto=format&fit=crop&w=600&q=85"
+        alt="Chocolate"
+        onerror="this.src='https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=85'">
+
+      <div class="item-info">
+        <h3>Sweet Chocolate 🍫</h3>
+        <p>မှုံအတွက်ကိုကိုရဲ့ ချိုမြိန်မှုလေး</p>
+        <span class="price-tag">Made with Love ♡</span>
+      </div>
+
+    </div>
+
+
+    <!-- SNACKS -->
+
+    <div class="item" style="animation-delay:.2s">
+
+      <img
+        src="https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=600&q=85"
+        alt="Potato Chips">
+
+      <div class="item-info">
+        <h3>Favorite Snacks 🍟</h3>
+        <p>စိတ်ဆိုးတာ‌‌ပြေဖို့</p>
+        <span class="price-tag">Made with Love ♡</span>
+      </div>
+
+    </div>
+
+
+    <!-- DRINKS -->
+
+    <div class="item" style="animation-delay:.3s">
+
+      <img
+        src="https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=600&q=85"
+        alt="Cold Drink">
+
+      <div class="item-info">
+        <h3>Cool Drinks 🥤</h3>
+        <p>မှုံ လန်းဆန်း‌အေးမြစေဖို့</p>
+        <span class="price-tag">Made with Love ♡</span>
+      </div>
+
+    </div>
+
+
+    <!-- PERFUME -->
+
+    <div class="item" style="animation-delay:.4s">
+
+      <img
+        src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=85"
+        alt="Perfume">
+
+      <div class="item-info">
+        <h3>Luxury Perfume 🌸</h3>
+        <p>မှုံတစ်ကိုယ်လုံးမွှေးမွှေးလေး ဖြစ်နေဖို့</p>
+        <span class="price-tag">Made with Love ♡</span>
+      </div>
+
+    </div>
+
+
+    <!-- COSMETICS -->
+
+    <div class="item" style="animation-delay:.5s">
+
+      <img
+        src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=85"
+        alt="Cosmetics">
+
+      <div class="item-info">
+        <h3>Beauty Cosmetics 💄</h3>
+        <p>Sexyကျကျနဲ့လှပဖို့</p>
+        <span class="price-tag">Made with Love ♡</span>
+      </div>
+
+    </div>
+
+
+    <!-- TEDDY -->
+
+    <div class="item" style="animation-delay:.6s">
+
+      <img
+        src="https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=600&q=85"
+        alt="Teddy Bear">
+
+      <div class="item-info">
+        <h3>Special Teddy 🧸</h3>
+        <p>ကိုကိုအစားဖက်ထားဖို့</p>
+        <span class="price-tag">Made with Love ♡</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <p class="desc">
+    မှုံ လက်ဆောင်တွေထက် ကိုကို့ ကိုပိုချစ်ပါနော်။ 💗
+  </p>
+
+  <button class="btn" onclick="go(4)">
+    ‌နောက်ထပ် 📸
+  </button>
+
+</section>
+
+
+<!-- PAGE 4 : PHOTO -->
+
+<section class="page" id="page4">
+
+  <div class="eyebrow">MY BEAUTIFUL PRINCESS</div>
+
+  <h1>ကိုကိုရဲ့ မှုံလေး 🌷</h1>
+
+  <p class="desc">
+    ကိုကိုအတွက်တော့ မှုံ က<br>
+    အမြဲတမ်း အလှဆုံးနဲ့စွဲလန်းဆုံးပါပဲ။ 💗
+  </p>
+
+  <div class="photo-frame">
+
+    <img id="herPhoto"
+      alt="My Princess မှုံ"
+      src="https://res.cloudinary.com/pn2v74c0/image/upload/f_auto,q_auto/8614a3c5e09e488eb6c47b9edc8e77b4">
+
+    <p>♡ My Everything ♡</p>
+
+  </div>
+
+  <label class="upload">
+    📷 မှုံ
+
+    <input
+      type="file"
+      id="photoInput"
+      accept="image/*">
+
+  </label>
+
+  <button class="btn" onclick="go(5)">
+    စာဖတ်ရန် 💌
+  </button>
+
+</section>
+
+
+<!-- PAGE 5 : LOVE LETTER -->
+
+<section class="page" id="page5">
+
+  <div class="eyebrow">A LETTER FROM MY HEART</div>
+
+  <h1>မှုံ အတွက် စာလေး 💌</h1>
+
+  <p class="desc">
+    ကိုကို ပြောချင်တဲ့ စကားလေးတွေရှိတယ်။<br>
+    စာအိတ်လေးကို နှိပ်ပြီး ဖတ်ကြည့်ပါနော်။
+  </p>
+
+  <div class="envelope" onclick="showLetter()">
+    💌
+  </div>
+
+  <div id="hint" class="desc">
+    TOUCH TO OPEN
+  </div>
+
+  <div class="letter" id="letter">
+
+    <h2>To My Princess မှုံ 💗</h2>
+
+    <p>
+မှုံရေ... 🥺💕
+
+အရင်ဆုံး ကိုကိုတောင်းပန်ပါတယ်နော်။
+
+ကိုကိုကြောင့် မှုံ စိတ်ညစ်သွားရတာ၊
+စိတ်ဆိုးသွားရတာတွေရှိခဲ့ရင်
+ကိုကိုတကယ် စိတ်မကောင်းပါဘူး။
+
+ကိုကိုက မှုံကို စိတ်ဆိုးစေချင်လို့
+တမင်လုပ်ခဲ့တာ မဟုတ်ပါဘူးနော်။
+
+ကိုကိုမှားခဲ့တာတွေရှိရင်လည်း
+နားလည်ပေးပါနော်။
+
+မှုံရဲ့ ခံစားချက်တွေကိုလည်း
+ကိုကိုအမြဲတမ်း အလေးထားပါတယ်။
+
+ဒီလက်ဆောင်လေးတွေက
+မှုံပျော်သွားစေချင်လို့
+‌ရေးထားတာလေးပါ။
+
+တကယ်တော့ codeတွေထက်
+ကိုကိုရဲ့အချစ်တွေက ပိုများပါတယ်။
+
+မှုံ စိတ်ဆိုးပြေပြီး
+အရင်လို ဂရုစိုက်ပြီးချစ်ပေးပါဦးနော်။ 🥺
+
+ကိုကို မှုံကို ပိုနားလည်ပေးမယ်။
+ပိုဂရုစိုက်ပေးမယ်။
+ပိုချစ်ပေးမယ်နော်။
+ကိုကိုဆိုးတာလေးကိုလည်းအလိုလိုက်ပေးပါနော် 
+ကိုကိုက မှုံချစ်လို့အလိုလိုက်တာခံချင်လွန်းနေပြီ ရတော့ဘူး🥺
+‌နော်လို့
+ကိုကို  မှုံလေးကို အရမ်းချစ်တယ်။ ❤️
+    </p>
+
+    <p class="sign">
+      Forever Yours,<br>
+      Your Love ♡
+    </p>
+
+  </div>
+
+  <button class="btn" onclick="go(6)">
+    ‌နောက်ဆုံးတစ်ခု💗
+  </button>
+
+</section>
+
+
+<!-- PAGE 6 : FINAL -->
+
+<section class="page" id="page6">
+
+  <div class="eyebrow">FOREVER AND ALWAYS</div>
+
+  <div class="final-heart">💗</div>
+
+  <h1>မှုံ... 🥺</h1>
+
+  <p class="desc">
+    ကိုကို့ကို စိတ်ဆိုးပြေပြီလားဟင်။<br><br>
+
+    ကိုယ့်ရဲ့ အချစ်နတ်ဘုရားမလေးကို<br>
+    အမြဲပျော်ရွှင်နေတာပဲ မြင်ချင်တယ်။<br><br>
+
+    စိတ်ဆိုးနေရင်လည်း ကိုကို့  ပြောပြနော်။<br>
+    မှုံ နားထောင်ပေးဖို့<br>
+    ကိုကိုအမြဲရှိနေမယ်။ 💗
+  </p>
+
+  <div style="font-size:65px;margin:20px">
+    🧸🌷🎀
+  </div>
+
+  <h1 style="font-size:29px">
+    I LOVE YOU, မှုံ ❤️
+  </h1>
+
+  <button class="btn" onclick="smile()">
+    ပြုံးပြတော့နော် 🥺💗
+  </button>
+
+  <button class="btn white" onclick="go(1)">
+    ↻ Start Again
+  </button>
+
+  <div class="footer">
+    YOU ARE MY FAVORITE PERSON ♡
+  </div>
+
+</section>
+
+
+<script>
+
+// PAGE NAVIGATION
+
+function go(number) {
+
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById('page'+number)
+    .classList.add('active');
+
+  window.scrollTo({
+    top:0,
+    behavior:'smooth'
+  });
+
+}
+
+
+// GIFT BOX OPEN
+
+let opened = false;
+
+function openGift() {
+
+  if(opened) return;
+
+  opened = true;
+
+  document.getElementById('gift')
+    .classList.add('open');
+
+  document.getElementById('giftMessage')
+    .innerText =
+    'SURPRISE! မှုံလေးအတွက် အချစ်တွေအပြည့် 💗';
+
+  document.getElementById('continueGift')
+    .style.display = 'inline-block';
+
+  burst(50);
+
+}
+
+
+// PHOTO UPLOAD
+
+document.getElementById('photoInput')
+.addEventListener('change',function(event){
+
+  const file = event.target.files[0];
+
+  if(!file) return;
+
+  if(!file.type.startsWith('image/')) {
+    alert('ဓာတ်ပုံဖိုင်ကို ရွေးပေးပါနော်။');
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+
+    document.getElementById('herPhoto').src =
+      e.target.result;
+
+  };
+
+  reader.readAsDataURL(file);
+
+});
+
+
+// OPEN LETTER
+
+function showLetter() {
+
+  document.getElementById('letter')
+    .style.display = 'block';
+
+  document.getElementById('hint')
+    .innerText = 'A MESSAGE JUST FOR YOU ♡';
+
+  burst(25);
+
+}
+
+
+// HEART EFFECT
+
+function burst(amount) {
+
+  const container =
+    document.getElementById('effects');
+
+  for(let i=0;i<amount;i++) {
+
+    const heart =
+      document.createElement('div');
+
+    heart.className = 'heart';
+
+    heart.innerText = [
+      '💗','💕','💖','✨','🌸','♡'
+    ][Math.floor(Math.random()*6)];
+
+    heart.style.left =
+      Math.random()*100+'%';
+
+    heart.style.fontSize =
+      (12+Math.random()*20)+'px';
+
+    heart.style.animationDuration =
+      (3+Math.random()*5)+'s';
+
+    container.appendChild(heart);
+
+    setTimeout(()=>{
+      heart.remove();
+    },8500);
+
+  }
+
+}
+
+
+// BACKGROUND HEARTS
+
+setInterval(()=>{
+
+  const container =
+    document.getElementById('effects');
+
+  const heart =
+    document.createElement('div');
+
+  heart.className='heart';
+  heart.innerText='💗';
+
+  heart.style.left =
+    Math.random()*100+'%';
+
+  heart.style.fontSize='15px';
+
+  heart.style.animationDuration='8s';
+
+  container.appendChild(heart);
+
+  setTimeout(()=>{
+    heart.remove();
+  },8500);
+
+},1300);
+
+
+// FINAL BUTTON
+
+function smile() {
+
+  burst(60);
+
+  alert(
+    'မှုံလေးရေ... ပြုံးပေးလို့ ကျေးဇူးတင်ပါတယ်နော်။ ကိုယ်အရမ်းချစ်တယ်။ 💗🥺'
+  );
+
+}
+
+</script>
+
+</body>
+</html>
